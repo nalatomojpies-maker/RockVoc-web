@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RockVoc – strona projektu</title>
+<meta name="description" content="RockVoc – proste studio wokalne w przeglądarce. Śpiewaj od razu, nagrywaj swój głos z mikrofonu i korzystaj z własnych podkładów. Wersja standardowa i dla dzieci.">
+<meta name="author" content="SP5EOE">
+<meta name="theme-color" content="#0b0b10">
+<link rel="canonical" href="https://nalatomojpies-maker.github.io/RockVoc-web/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RockVoc – Twój głos. Twoja scena.">
+<meta property="og:description" content="Proste studio wokalne w przeglądarce: śpiewaj, nagrywaj, używaj własnych podkładów.">
+<meta property="og:url" content="https://nalatomojpies-maker.github.io/RockVoc-web/">
+<meta property="og:locale" content="pl_PL">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff2e63'/%3E%3Cstop offset='1' stop-color='%2321d4fd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle'%3E%F0%9F%8E%A4%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ---------- MOTYWY ---------- */
+  :root, [data-theme="dark"] {
+    --bg: #0b0b10; --bg2: #12121a; --card: #17171f; --line: rgba(255,255,255,.08);
+    --text: #f3f3f8; --muted: #a0a0b4; --accent: #ff2e63; --accent2: #21d4fd; --on-accent: #fff;
+    --glow: rgba(255,46,99,.35); --shadow: 0 20px 50px rgba(0,0,0,.45);
+  }
+  [data-theme="light"] {
+    --bg: #f7f7fb; --bg2: #ffffff; --card: #ffffff; --line: rgba(20,20,40,.09);
+    --text: #15151f; --muted: #5c5c72; --accent: #e0144c; --accent2: #0a8fd6; --on-accent: #fff;
+    --glow: rgba(224,20,76,.22); --shadow: 0 18px 40px rgba(20,20,60,.10);
+  }
+  body.kids[data-theme="light"] {
+    --bg: #fff7e6; --bg2: #fffdf7; --card: #ffffff; --line: rgba(60,40,0,.10);
+    --text: #2b2650; --muted: #6a648c; --accent: #ff7a00; --accent2: #7b5cff;
+    --glow: rgba(255,122,0,.28); --shadow: 0 16px 34px rgba(120,80,0,.12);
+  }
+  body.kids[data-theme="dark"] {
+    --bg: #1a1636; --bg2: #221d45; --card: #2a2453; --line: rgba(255,255,255,.10);
+    --text: #fff7ec; --muted: #c9c2ea; --accent: #ffa31a; --accent2: #a18bff;
+    --glow: rgba(255,163,26,.30); --shadow: 0 16px 40px rgba(0,0,0,.4);
+  }
+  :root { --radius: 20px; --head: "Space Grotesk", system-ui, sans-serif; --font: "Inter", system-ui, sans-serif; }
+  body.kids { --radius: 30px; --head: "Baloo 2", system-ui, sans-serif; --font: "Baloo 2", system-ui, sans-serif; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.65; transition: background .35s, color .35s; -webkit-font-smoothing: antialiased; }
+  body.kids { font-size: 1.08rem; }
+  h1, h2, h3 { font-family: var(--head); line-height: 1.1; }
+  a { color: inherit; }
+  .wrap { width: min(1140px, 92%); margin: 0 auto; }
+  :focus-visible { outline: 3px solid var(--accent2); outline-offset: 3px; border-radius: 8px; }
+
+  /* ---------- NAV ---------- */
+  nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
+  .logo { font-family: var(--head); font-weight: 800; font-size: 1.45rem; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+  .logo .dot { width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: grid; place-items: center; color: #fff; font-size: 1rem; }
+  .logo span { color: var(--accent); }
+  .links { display: flex; gap: 22px; font-weight: 500; font-size: .95rem; }
+  .links a { text-decoration: none; color: var(--muted); }
+  .links a:hover { color: var(--text); }
+  .controls { display: flex; gap: 10px; align-items: center; }
+  .toggle { display: inline-flex; background: var(--card); border-radius: 999px; padding: 4px; border: 1px solid var(--line); }
+  .toggle button { border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 600; font-size: .9rem; padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: .2s; }
+  .toggle button.active { background: var(--accent); color: var(--on-accent); }
+  .theme-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 1.15rem; cursor: pointer; display: grid; place-items: center; transition: transform .3s; }
+  .theme-btn:hover { transform: rotate(20deg); }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; overflow: hidden; padding: clamp(60px, 9vw, 110px) 0 clamp(50px, 7vw, 90px); }
+  .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; filter: blur(90px); opacity: .45; z-index: 0; }
+  .hero::before { width: 420px; height: 420px; background: var(--accent); top: -120px; left: -120px; }
+  .hero::after { width: 380px; height: 380px; background: var(--accent2); bottom: -160px; right: -80px; }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: 20px; }
+  .pill b { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--glow); }
+  .hero h1 { font-size: clamp(2.5rem, 6.4vw, 4.6rem); font-weight: 800; margin-bottom: 20px; letter-spacing: -1px; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--muted); max-width: 560px; margin-bottom: 32px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 700; padding: 14px 26px; border-radius: 999px; box-shadow: 0 12px 30px var(--glow); transition: transform .2s, box-shadow .2s; border: 0; cursor: pointer; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px var(--glow); }
+  .btn.ghost { background: transparent; color: var(--text); border: 1.5px solid var(--line); box-shadow: none; }
+  .btn.ghost:hover { border-color: var(--accent2); }
+  .stats { display: flex; gap: 32px; margin-top: 40px; flex-wrap: wrap; }
+  .stats div strong { display: block; font-family: var(--head); font-size: 1.6rem; }
+  .stats div span { color: var(--muted); font-size: .9rem; }
+
+  /* mockup */
+  .mock { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 26px; box-shadow: var(--shadow); transform: rotate(-2deg); }
+  .mock-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+  .mock-top .dots { display: flex; gap: 6px; } .mock-top .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .mock-top small { color: var(--muted); font-weight: 600; }
+  .mic { width: 110px; height: 110px; margin: 0 auto 22px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: grid; place-items: center; font-size: 2.6rem; position: relative; }
+  .mic::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 2px solid var(--accent); opacity: .5; animation: pulse 1.8s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(.9); opacity: .7; } to { transform: scale(1.25); opacity: 0; } }
+  .equalizer { display: flex; gap: 5px; justify-content: center; align-items: flex-end; height: 56px; margin-bottom: 20px; }
+  .equalizer i { width: 7px; border-radius: 4px; background: linear-gradient(var(--accent2), var(--accent)); animation: eq .9s ease-in-out infinite alternate; }
+  .equalizer i:nth-child(odd) { animation-duration: 1.1s; }
+  .equalizer i:nth-child(3n) { animation-delay: .2s; } .equalizer i:nth-child(4n) { animation-delay: .4s; } .equalizer i:nth-child(5n) { animation-delay: .1s; }
+  @keyframes eq { from { height: 12%; } to { height: 100%; } }
+  .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 38%; background: linear-gradient(90deg, var(--accent), var(--accent2)); animation: prog 8s linear infinite; }
+  @keyframes prog { from { width: 5%; } to { width: 100%; } }
+  .mock-ctrl { display: flex; justify-content: center; gap: 18px; margin-top: 18px; font-size: 1.3rem; }
+  .mock-ctrl span { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--bg2); border: 1px solid var(--line); }
+  .mock-ctrl span.play { background: var(--accent); color: #fff; border: 0; }
+
+  /* ---------- SEKCJE ---------- */
+  section { padding: clamp(56px, 8vw, 96px) 0; }
+  section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .eyebrow { display: block; text-align: center; color: var(--accent); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: .8rem; margin-bottom: 10px; }
+  section h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; margin-bottom: 14px; text-align: center; letter-spacing: -.5px; }
+  .sub { text-align: center; color: var(--muted); max-width: 620px; margin: 0 auto 48px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+  .card { background: var(--card); border-radius: var(--radius); padding: 30px; border: 1px solid var(--line); transition: transform .25s, box-shadow .25s, border-color .25s; }
+  .card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .ico { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 1.6rem; margin-bottom: 18px; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: .97rem; }
+  body.kids .card { text-align: center; border-width: 2px; }
+  body.kids .card .ico { margin: 0 auto 16px; width: 72px; height: 72px; font-size: 2.2rem; border-radius: 50%; }
+  body.kids .card h3 { font-size: 1.45rem; }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; counter-reset: s; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; position: relative; }
+  .step::before { counter-increment: s; content: counter(s); width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; font-family: var(--head); font-weight: 800; font-size: 1.2rem; display: grid; place-items: center; margin-bottom: 16px; }
+  .step h3 { margin-bottom: 6px; font-size: 1.15rem; }
+  .step p { color: var(--muted); }
+
+  /* licencja */
+  .license { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .license .card h3 { display: flex; align-items: center; gap: 10px; }
+  .license ul { list-style: none; margin-top: 12px; display: grid; gap: 8px; }
+  .license li { color: var(--muted); padding-left: 22px; position: relative; font-size: .95rem; }
+  .license li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  .license li.no::before { content: "✕"; }
+  .note { margin-top: 24px; text-align: center; font-size: .88rem; color: var(--muted); }
+
+  /* FAQ */
+  .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--accent); font-size: 1.4rem; line-height: 1; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); margin-top: 10px; }
+
+  /* CTA końcowe */
+  .final { text-align: center; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border-radius: 32px; padding: clamp(40px, 7vw, 70px) 24px; }
+  .final h2 { color: #fff; }
+  .final p { opacity: .9; max-width: 520px; margin: 0 auto 26px; }
+  .final .btn { background: #fff; color: #15151f; box-shadow: 0 12px 30px rgba(0,0,0,.2); }
+
+  footer { padding: 44px 0 36px; color: var(--muted); border-top: 1px solid var(--line); font-size: .92rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+  footer nav { all: unset; display: flex; gap: 18px; flex-wrap: wrap; }
+  footer a { text-decoration: none; } footer a:hover { color: var(--text); }
+  footer .author a { color: var(--accent); font-weight: 600; }
+
+  /* przełączanie wersji */
+  .kids-only { display: none; }
+  body.kids .normal-only { display: none; }
+  body.kids .kids-only { display: block; }
+  body.kids .kids-only.flex { display: flex; }
+
+  /* kids – dekoracje */
+  .float { position: absolute; font-size: 2.2rem; animation: float 5s ease-in-out infinite; z-index: 1; opacity: .9; }
+  @keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-16px) rotate(8deg); } }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; text-align: center; }
+    .lead { margin-left: auto; margin-right: auto; }
+    .cta, .stats { justify-content: center; }
+    .mock { max-width: 380px; margin: 0 auto; transform: none; }
+    .links { display: none; }
+  }
+  @media (max-width: 520px) {
+    .toggle button { padding: 7px 10px; font-size: .82rem; }
+    .toggle .lbl { display: none; }
+    .float { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body data-theme="dark">
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="dot">🎤</span>Rock<span>Voc</span></a>
+    <div class="links">
+      <a href="#features">Funkcje</a>
+      <a href="#how">Jak to działa</a>
+      <a href="#license">Licencja</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://nalatomojpies-maker.github.io/RockVoc/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Otwórz aplikację ↗</a>
+    </div>
+    <div class="controls">
+      <div class="toggle" role="group" aria-label="Wybór wersji">
+        <button id="btn-normal" class="active" aria-pressed="true">🎸 <span class="lbl">Standard</span></button>
+        <button id="btn-kids" aria-pressed="false">🧒 <span class="lbl">Dla dzieci</span></button>
+      </div>
+      <button class="theme-btn" id="theme-btn" aria-label="Przełącz motyw jasny/ciemny" title="Motyw jasny / ciemny">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <span class="float kids-only" style="top:14%;left:6%">⭐</span>
+  <span class="float kids-only" style="top:70%;left:44%;animation-delay:1s">🎈</span>
+  <span class="float kids-only" style="top:20%;right:6%;animation-delay:2s">🎵</span>
+  <div class="wrap">
+    <div>
+      <div class="normal-only">
+        <span class="pill"><b></b> Studio wokalne w przeglądarce</span>
+        <h1>Twój głos.<br><em>Twoja scena.</em></h1>
+        <p class="lead">RockVoc to proste studio wokalne, które działa od razu w przeglądarce – na telefonie, tablecie i komputerze. Śpiewaj, nagrywaj swój głos z mikrofonu i korzystaj z własnych podkładów. Bez instalacji i bez stresu.</p>
+        <div class="cta">
+          <a class="btn" href="https://nalatomojpies-maker.github.io/RockVoc/" target="_blank" rel="noopener">🎤 Otwórz RockVoc</a>
+          <a class="btn ghost" href="#features">Poznaj funkcje →</a>
+        </div>
+        <div class="stats">
+          <div><strong>0 min</strong><span>instalacji</span></div>
+          <div><strong>2 tryby</strong><span>dorośli i dzieci</span></div>
+          <div><strong>2 motywy</strong><span>jasny i ciemny</span></div>
+        </div>
+      </div>
+      <div class="kids-only">
+        <span class="pill"><b></b> Dla małych wokalistów</span>
+        <h1>Śpiewaj razem <em>z nami!</em></h1>
+        <p class="lead">Włącz muzykę i zaśpiewaj tak głośno, jak tylko chcesz. Duże przyciski, wesołe kolory i zero nudy!</p>
+        <div class="cta">
+          <a class="btn" href="#features">Zaczynamy! 🎤</a>
+          <a class="btn ghost" href="#parents">Dla rodziców</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="mock-top"><div class="dots"><i></i><i></i><i></i></div><small class="normal-only">Na scenie</small><small class="kids-only">Śpiewamy! 🎶</small></div>
+      <div class="mic">🎤</div>
+      <div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bar"><span></span></div>
+      <div class="mock-ctrl"><span>⏮</span><span class="play">▶</span><span>⏭</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= FUNKCJE ================= -->
+<section id="features" class="alt">
+  <div class="wrap">
+    <div class="normal-only">
+      <span class="eyebrow">Funkcje</span>
+      <h2>Wszystko, czego potrzebujesz do śpiewania</h2>
+      <p class="sub">Prosto, szybko i wygodnie – bez względu na to, czy śpiewasz pierwszy raz, czy masz już za sobą setki występów.</p>
+    </div>
+    <div class="kids-only">
+      <span class="eyebrow">Zabawa</span>
+      <h2>Co tu możesz zrobić?</h2>
+      <p class="sub">Same fajne rzeczy! 🎉</p>
+    </div>
+
+    <div class="grid normal-only reveal">
+      <div class="card"><div class="ico">🎙️</div><h3>Nagrywanie z mikrofonu</h3><p>Nagraj swój śpiew prosto w przeglądarce, odsłuchaj go i sprawdź, jak brzmisz.</p></div>
+      <div class="card"><div class="ico">📂</div><h3>Własne podkłady</h3><p>Wczytaj podkład z telefonu lub komputera i śpiewaj do muzyki, którą lubisz.</p></div>
+      <div class="card"><div class="ico">⚡</div><h3>Zero instalacji</h3><p>Otwierasz stronę w przeglądarce i od razu śpiewasz. Nic nie pobierasz i nie zajmujesz miejsca na dysku.</p></div>
+      <div class="card"><div class="ico">📱</div><h3>Na każdym ekranie</h3><p>Układ dopasowuje się do telefonu, tabletu i komputera. Śpiewasz tam, gdzie wygodnie.</p></div>
+      <div class="card"><div class="ico">🌗</div><h3>Jasny i ciemny motyw</h3><p>Ciemny na wieczorne imprezy, jasny na dzień. Strona pamięta Twój wybór.</p></div>
+      <div class="card"><div class="ico">🧒</div><h3>Tryb dla dzieci</h3><p>Osobna, kolorowa wersja z dużymi przyciskami i prostym językiem dla najmłodszych.</p></div>
+    </div>
+
+    <div class="grid kids-only reveal">
+      <div class="card"><div class="ico">🎶</div><h3>Ulubione piosenki</h3><p>Wybierz tę, którą kochasz najbardziej!</p></div>
+      <div class="card"><div class="ico">🎤</div><h3>Śpiewaj głośno</h3><p>Twój głos i muzyka grają razem.</p></div>
+      <div class="card"><div class="ico">🎙️</div><h3>Nagraj się</h3><p>Posłuchaj, jak pięknie śpiewasz!</p></div>
+      <div class="card"><div class="ico">🌙</div><h3>Dzień i noc</h3><p>Kliknij słoneczko albo księżyc, żeby zmienić kolory!</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JAK TO DZIAŁA ================= -->
+<section id="how">
+  <div class="wrap">
+    <div class="normal-only">
+      <span class="eyebrow">Jak to działa</span>
+      <h2>Trzy kroki do występu</h2>
+      <p class="sub">Śpiewaj od razu, nagrywaj swoje występy i korzystaj z własnych podkładów.</p>
+    </div>
+    <div class="kids-only">
+      <span class="eyebrow">Jak się bawić</span>
+      <h2>Tylko trzy kroki!</h2>
+      <p class="sub">Łatwe jak raz, dwa, trzy.</p>
+    </div>
+    <div class="steps normal-only reveal">
+      <div class="step"><h3>Śpiewaj od razu</h3><p>Otwórz RockVoc w przeglądarce i zacznij śpiewać – bez instalacji i bez czekania.</p></div>
+      <div class="step"><h3>Nagraj swój występ</h3><p>Zarejestruj swój śpiew, odsłuchaj go i sprawdź, jak brzmisz.</p></div>
+      <div class="step"><h3>Wybierz podkład ze swoich plików</h3><p>Wczytaj własny podkład z telefonu lub komputera i śpiewaj do ulubionej muzyki.</p></div>
+    </div>
+    <div class="steps kids-only reveal">
+      <div class="step"><h3>Śpiewaj od razu!</h3><p>Kliknij i śpiewaj – głośno i wesoło! 😄</p></div>
+      <div class="step"><h3>Nagraj się</h3><p>Nagraj swoją piosenkę i posłuchaj, jak pięknie śpiewasz! 🎙️</p></div>
+      <div class="step"><h3>Twoja muzyka</h3><p>Poproś rodzica, żeby wybrał podkład z telefonu lub komputera. 🎵</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DLA RODZICÓW (kids) ================= -->
+<section id="parents" class="alt kids-only">
+  <div class="wrap">
+    <span class="eyebrow">Dla rodziców</span>
+    <h2>Bezpieczna zabawa</h2>
+    <p class="sub">Tryb dziecięcy został zaprojektowany z myślą o najmłodszych i ich opiekunach.</p>
+    <div class="grid reveal">
+      <div class="card"><div class="ico">🛡️</div><h3>Bez reklam śledzących</h3><p>W trybie dla dzieci nie profilujemy użytkowników.</p></div>
+      <div class="card"><div class="ico">👨‍👩‍👧</div><h3>Pod opieką dorosłego</h3><p>Zalecamy, by dzieci korzystały z aplikacji razem z rodzicem lub opiekunem.</p></div>
+      <div class="card"><div class="ico">🔐</div><h3>Minimum danych</h3><p>Nie prosimy dzieci o dane osobowe.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LICENCJA ================= -->
+<section id="license" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">Licencja i prawa</span>
+    <h2>Zasady korzystania</h2>
+    <p class="sub">Krótko i jasno: co wolno, czego nie wolno i jak dbamy o Twoje dane.</p>
+    <div class="license reveal">
+      <div class="card">
+        <div class="ico">📜</div>
+        <h3>Licencja aplikacji</h3>
+        <p>RockVoc udostępniany jest bezpłatnie do użytku osobistego i niekomercyjnego.</p>
+        <ul>
+          <li>Korzystanie prywatne, w domu i w gronie znajomych</li>
+          <li>Korzystanie w szkołach i na zajęciach edukacyjnych</li>
+          <li class="no">Kopiowanie i rozpowszechnianie kodu bez zgody autora</li>
+          <li class="no">Odsprzedaż lub wykorzystanie komercyjne bez zgody</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ico">🎼</div>
+        <h3>Prawa do muzyki</h3>
+        <p>Utwory muzyczne pozostają własnością ich twórców i wydawców.</p>
+        <ul>
+          <li>Śpiewaj dla zabawy i nauki</li>
+          <li>Publicznie korzystaj tylko z utworów, do których masz prawa</li>
+          <li class="no">Nagrywanie i publikowanie cudzych utworów bez licencji</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ico">🔒</div>
+        <h3>Prywatność</h3>
+        <p>Szanujemy Twoje dane zgodnie z RODO.</p>
+        <ul>
+          <li>Zbieramy tylko dane niezbędne do działania aplikacji</li>
+          <li>Ustawienia (motyw, tryb) zapisują się lokalnie w przeglądarce</li>
+          <li class="no">Nie sprzedajemy danych podmiotom trzecim</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">© 2026 RockVoc · SP5EOE. Wszelkie prawa zastrzeżone. Pełna treść regulaminu i polityki prywatności dostępna na żądanie.</p>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <span class="eyebrow">FAQ</span>
+    <h2>Najczęstsze pytania</h2>
+    <p class="sub">Nie znalazłeś odpowiedzi? Zajrzyj na <a href="https://github.com/nalatomojpies-maker/RockVoc" target="_blank" rel="noopener">GitHub projektu</a>.</p>
+    <div class="faq">
+      <details><summary>Czy RockVoc jest darmowy?</summary><p>Tak, do użytku osobistego i niekomercyjnego aplikacja jest bezpłatna.</p></details>
+      <details><summary>Czy muszę coś instalować?</summary><p>Nie. RockVoc działa w przeglądarce internetowej – wystarczy otworzyć stronę.</p></details>
+      <details><summary>Na jakich urządzeniach działa?</summary><p>Na telefonach, tabletach i komputerach z nowoczesną przeglądarką (Chrome, Firefox, Safari, Edge).</p></details>
+      <details><summary>Dlaczego przeglądarka pyta o mikrofon?</summary><p>Mikrofon jest potrzebny do nagrywania Twojego śpiewu. Możesz odmówić – wtedy nagrywanie nie będzie dostępne.</p></details>
+      <details><summary>Czym różni się wersja dla dzieci?</summary><p>Ma większe przyciski, prostszy język, weselsze kolory i ograniczone zbieranie danych. Zalecamy korzystanie pod opieką dorosłego.</p></details>
+      <details><summary>Jak zmienić motyw na jasny lub ciemny?</summary><p>Kliknij ikonę słońca lub księżyca w prawym górnym rogu. Twój wybór zostanie zapamiętany.</p></details>
+      <details><summary>Czy mogę używać RockVoc na imprezie lub w szkole?</summary><p>Tak, w celach prywatnych i edukacyjnych. Przy wydarzeniach publicznych i komercyjnych pamiętaj o prawach do wykonywanych utworów.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final reveal">
+      <h2 class="normal-only">Gotowy na swój występ?</h2>
+      <h2 class="kids-only">Hop, hop! Czas śpiewać! 🎉</h2>
+      <p class="normal-only">Otwórz RockVoc i zaśpiewaj pierwszą piosenkę jeszcze dziś.</p>
+      <p class="kids-only">Weź mikrofon (albo szczotkę do włosów) i zaczynamy!</p>
+      <a class="btn" href="https://nalatomojpies-maker.github.io/RockVoc/" target="_blank" rel="noopener">Zaczynam śpiewać 🎤</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="author"><strong style="color:var(--text)">RockVoc</strong> · © 2026 · Autor: <a href="https://nalatomojpies-maker.github.io/sp5eoe/" target="_blank" rel="noopener">SP5EOE</a></div>
+    <nav aria-label="Stopka">
+      <a href="#features">Funkcje</a>
+      <a href="#license">Licencja</a>
+      <a href="#license">Prywatność</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/nalatomojpies-maker/RockVoc" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://nalatomojpies-maker.github.io/sp5eoe/" target="_blank" rel="noopener">Inne projekty</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  const body = document.body;
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  // Motyw jasny/ciemny
+  const themeBtn = document.getElementById('theme-btn');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  function setTheme(t) {
+    body.dataset.theme = t;
+    themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+    themeBtn.setAttribute('aria-label', t === 'dark' ? 'Włącz jasny motyw' : 'Włącz ciemny motyw');
+    if (metaTheme) metaTheme.setAttribute('content', getComputedStyle(body).getPropertyValue('--bg').trim() || '#0b0b10');
+    store.set('rockvoc-theme', t);
+  }
+  const savedTheme = store.get('rockvoc-theme');
+  const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+  setTheme(savedTheme || (prefersLight ? 'light' : 'dark'));
+  themeBtn.addEventListener('click', () => setTheme(body.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+  // Wersja standard / dzieci
+  const btnNormal = document.getElementById('btn-normal');
+  const btnKids = document.getElementById('btn-kids');
+  function setVersion(kids, scroll) {
+    body.classList.toggle('kids', kids);
+    btnNormal.classList.toggle('active', !kids);
+    btnKids.classList.toggle('active', kids);
+    btnNormal.setAttribute('aria-pressed', String(!kids));
+    btnKids.setAttribute('aria-pressed', String(kids));
+    store.set('rockvoc-version', kids ? 'kids' : 'normal');
+    if (metaTheme) metaTheme.setAttribute('content', getComputedStyle(body).getPropertyValue('--bg').trim() || '#0b0b10');
+    revealAll();
+    if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  btnNormal.addEventListener('click', () => setVersion(false, true));
+  btnKids.addEventListener('click', () => setVersion(true, true));
+
+  // Animacja pojawiania się
+  const io = 'IntersectionObserver' in window
+    ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 })
+    : null;
+  function revealAll() {
+    document.querySelectorAll('.reveal:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+  }
+  setVersion(store.get('rockvoc-version') === 'kids', false);
+</script>
+</body>
+</html>
