@@ -3,8 +3,8 @@
 Strona informacyjna aplikacji **RockVoc** – prostego studia wokalnego w przeglądarce.
 
 - **Strona:** https://nalatomojpies-maker.github.io/RockVoc-web/
-- **Aplikacja:** https://nalatomojpies-maker.github.io/RockVoc-website/
-- **Kod aplikacji:** https://github.com/nalatomojpies-maker/RockVoc-website
+- **Aplikacja:** https://nalatomojpies-maker.github.io/RockVoc-app/
+- **Kod aplikacji:** https://github.com/nalatomojpies-maker/RockVoc-app
 - **Inne projekty autora:** https://nalatomojpies-maker.github.io/sp5eoe/
 
 ## Funkcje strony
