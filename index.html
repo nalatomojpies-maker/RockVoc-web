@@ -6,6 +6,7 @@
 <title>RockVoc – strona projektu</title>
 <meta name="description" content="RockVoc – proste studio wokalne w przeglądarce. Śpiewaj od razu, nagrywaj swój głos z mikrofonu i korzystaj z własnych podkładów. Wersja standardowa i dla dzieci.">
 <meta name="author" content="SP5EOE">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0b10">
 <link rel="canonical" href="https://nalatomojpies-maker.github.io/RockVoc-web/">
 <meta property="og:type" content="website">
@@ -199,6 +200,15 @@
 </style>
 </head>
 <body data-theme="dark">
+<script>
+  // Ustaw motyw przed narysowaniem strony (bez mignięcia): zapisany wybór albo ustawienie systemu
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('rockvoc-theme'); } catch (e) {}
+    if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.body.dataset.theme = t;
+  })();
+</script>
 
 <nav>
   <div class="wrap">
@@ -405,7 +415,7 @@
       <details><summary>Na jakich urządzeniach działa?</summary><p>Na komputerach, tabletach i telefonach z przeglądarką Chrome, Edge lub Firefox. Zalecamy słuchawki – bez nich podkład nagra się razem z głosem.</p></details>
       <details><summary>Dlaczego przeglądarka pyta o mikrofon?</summary><p>Mikrofon jest potrzebny do nagrywania Twojego śpiewu. Możesz odmówić – wtedy nagrywanie nie będzie dostępne.</p></details>
       <details><summary>Czym różni się tryb dziecięcy?</summary><p>Po uruchomieniu RockVoc wybierasz tryb: Studio albo Tryb dziecięcy. Tryb dziecięcy ma duże przyciski, jeden czerwony przycisk Nagraj i zabawne głosy. Wyjście do studia wymaga przytrzymania przycisku przez 3 sekundy, żeby dziecko nie wyszło przypadkiem.</p></details>
-      <details><summary>Jak zmienić motyw?</summary><p>Na tej stronie kliknij ikonę słońca lub księżyca w prawym górnym rogu. W aplikacji wybierasz jeden z 10 motywów – wybór zapamiętuje się w przeglądarce.</p></details>
+      <details><summary>Jak zmienić motyw?</summary><p>Strona domyślnie dopasowuje kolory do ustawień Twojego systemu (jasny lub ciemny). Możesz to zmienić ikoną słońca lub księżyca w prawym górnym rogu. W aplikacji wybierasz jeden z 10 motywów – wybór zapamiętuje się w przeglądarce.</p></details>
       <details><summary>Link do aplikacji pokazuje błąd 404 – co robić?</summary><p>Odśwież stronę skrótem Ctrl+F5 (na Macu Cmd+Shift+R) – przeglądarka mogła zapamiętać starą wersję. Aplikacja działa pod adresem <a href="https://nalatomojpies-maker.github.io/RockVoc/" target="_blank" rel="noopener">nalatomojpies-maker.github.io/RockVoc</a>.</p></details>
       <details><summary>Czy mogę używać RockVoc na imprezie lub w szkole?</summary><p>Tak. Sam program możesz używać bez ograniczeń. Pamiętaj tylko, że nagrania z cudzymi piosenkami są do użytku domowego – nie publikuj ich bez zgody autorów.</p></details>
     </div>
@@ -446,7 +456,8 @@
   const body = document.body;
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
 
   // Motyw jasny/ciemny
@@ -457,12 +468,21 @@
     themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
     themeBtn.setAttribute('aria-label', t === 'dark' ? 'Włącz jasny motyw' : 'Włącz ciemny motyw');
     if (metaTheme) metaTheme.setAttribute('content', getComputedStyle(body).getPropertyValue('--bg').trim() || '#0b0b10');
-    store.set('rockvoc-theme', t);
   }
-  const savedTheme = store.get('rockvoc-theme');
-  const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-  setTheme(savedTheme || (prefersLight ? 'light' : 'dark'));
-  themeBtn.addEventListener('click', () => setTheme(body.dataset.theme === 'dark' ? 'light' : 'dark'));
+  // Domyślnie motyw zgodny z ustawieniami systemu. Wybór ręczny zapamiętujemy tylko,
+  // gdy różni się od systemowego – powrót do motywu systemu przywraca tryb automatyczny.
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  const systemTheme = () => (mq && mq.matches ? 'light' : 'dark');
+  setTheme(store.get('rockvoc-theme') || systemTheme());
+  themeBtn.addEventListener('click', () => {
+    const t = body.dataset.theme === 'dark' ? 'light' : 'dark';
+    if (t === systemTheme()) store.del('rockvoc-theme'); else store.set('rockvoc-theme', t);
+    setTheme(t);
+  });
+  if (mq) {
+    const onSystemChange = () => { if (!store.get('rockvoc-theme')) setTheme(systemTheme()); };
+    if (mq.addEventListener) mq.addEventListener('change', onSystemChange); else if (mq.addListener) mq.addListener(onSystemChange);
+  }
 
   // Wersja standard / dzieci
   const btnNormal = document.getElementById('btn-normal');
