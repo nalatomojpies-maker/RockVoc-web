@@ -170,6 +170,11 @@
   .float { position: absolute; font-size: 2.2rem; animation: float 5s ease-in-out infinite; z-index: 1; opacity: .9; }
   @keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-16px) rotate(8deg); } }
 
+  section, header.hero { scroll-margin-top: 76px; }
+  .app-mini { display: none; text-decoration: none; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: .9rem; padding: 9px 14px; border-radius: 999px; }
+  .license-links { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 28px; }
+  .license-links a { text-decoration: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: .92rem; font-weight: 600; color: var(--text); background: var(--card); }
+  .license-links a:hover { border-color: var(--accent2); }
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
   .reveal.in { opacity: 1; transform: none; }
 
@@ -179,6 +184,7 @@
     .cta, .stats { justify-content: center; }
     .mock { max-width: 380px; margin: 0 auto; transform: none; }
     .links { display: none; }
+    .app-mini { display: inline-flex; }
   }
   @media (max-width: 520px) {
     .toggle button { padding: 7px 10px; font-size: .82rem; }
@@ -205,6 +211,7 @@
       <a href="https://nalatomojpies-maker.github.io/RockVoc/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Otwórz aplikację ↗</a>
     </div>
     <div class="controls">
+      <a class="app-mini" href="https://nalatomojpies-maker.github.io/RockVoc/" target="_blank" rel="noopener">Otwórz ↗</a>
       <div class="toggle" role="group" aria-label="Wybór wersji">
         <button id="btn-normal" class="active" aria-pressed="true">🎸 <span class="lbl">Standard</span></button>
         <button id="btn-kids" aria-pressed="false">🧒 <span class="lbl">Dla dzieci</span></button>
@@ -323,9 +330,9 @@
     <h2>Bezpieczna zabawa</h2>
     <p class="sub">Tryb dziecięcy został zaprojektowany z myślą o najmłodszych i ich opiekunach.</p>
     <div class="grid reveal">
-      <div class="card"><div class="ico">🛡️</div><h3>Bez reklam śledzących</h3><p>W trybie dla dzieci nie profilujemy użytkowników.</p></div>
+      <div class="card"><div class="ico">🛡️</div><h3>Bez reklam</h3><p>W RockVoc nie ma reklam ani śledzenia.</p></div>
       <div class="card"><div class="ico">👨‍👩‍👧</div><h3>Pod opieką dorosłego</h3><p>Zalecamy, by dzieci korzystały z aplikacji razem z rodzicem lub opiekunem.</p></div>
-      <div class="card"><div class="ico">🔐</div><h3>Minimum danych</h3><p>Nie prosimy dzieci o dane osobowe.</p></div>
+      <div class="card"><div class="ico">🔐</div><h3>Nagrania zostają w domu</h3><p>Bez konta i bez danych osobowych. Nagrania nie opuszczają przeglądarki.</p></div>
     </div>
   </div>
 </section>
@@ -340,12 +347,12 @@
       <div class="card">
         <div class="ico">📜</div>
         <h3>Licencja aplikacji</h3>
-        <p>RockVoc udostępniany jest bezpłatnie do użytku osobistego i niekomercyjnego.</p>
+        <p>RockVoc jest darmowy, a jego kod jest udostępniony na <a href="https://github.com/nalatomojpies-maker/RockVoc/blob/main/LICENSE" target="_blank" rel="noopener">licencji MIT</a>.</p>
         <ul>
-          <li>Korzystanie prywatne, w domu i w gronie znajomych</li>
-          <li>Korzystanie w szkołach i na zajęciach edukacyjnych</li>
-          <li class="no">Kopiowanie i rozpowszechnianie kodu bez zgody autora</li>
-          <li class="no">Odsprzedaż lub wykorzystanie komercyjne bez zgody</li>
+          <li>Używanie za darmo – w domu, w szkole i komercyjnie</li>
+          <li>Zmienianie i rozpowszechnianie kodu</li>
+          <li>Warunek: zachowaj informację o autorze i treść licencji</li>
+          <li>Koder MP3 lamejs ma własną licencję LGPL-3.0 (<a href="https://github.com/nalatomojpies-maker/RockVoc/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener">szczegóły</a>)</li>
         </ul>
       </div>
       <div class="card">
@@ -353,23 +360,30 @@
         <h3>Prawa do muzyki</h3>
         <p>Utwory muzyczne pozostają własnością ich twórców i wydawców.</p>
         <ul>
-          <li>Śpiewaj dla zabawy i nauki</li>
+          <li>Nagrania z cudzymi piosenkami – tylko do użytku domowego</li>
           <li>Publicznie korzystaj tylko z utworów, do których masz prawa</li>
-          <li class="no">Nagrywanie i publikowanie cudzych utworów bez licencji</li>
+          <li class="no">Publikowanie w internecie nagrań cudzych piosenek bez zgody autorów</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="card" id="privacy">
         <div class="ico">🔒</div>
         <h3>Prywatność</h3>
-        <p>Szanujemy Twoje dane zgodnie z RODO.</p>
+        <p>RockVoc działa w całości w Twojej przeglądarce.</p>
         <ul>
-          <li>Zbieramy tylko dane niezbędne do działania aplikacji</li>
-          <li>Ustawienia (motyw, tryb) zapisują się lokalnie w przeglądarce</li>
-          <li class="no">Nie sprzedajemy danych podmiotom trzecim</li>
+          <li>Nagrania nigdy nie są wysyłane na żaden serwer</li>
+          <li>Ustawienia zapisują się tylko w Twojej przeglądarce</li>
+          <li>Bez konta i bez logowania</li>
+          <li>Przy pierwszym eksporcie do MP3 przeglądarka pobiera koder MP3 z cdnjs.cloudflare.com</li>
         </ul>
       </div>
     </div>
-    <p class="note">© 2026 RockVoc · SP5EOE. Wszelkie prawa zastrzeżone. Pełna treść regulaminu i polityki prywatności dostępna na żądanie.</p>
+    <div class="license-links">
+      <a href="https://github.com/nalatomojpies-maker/RockVoc/blob/main/LICENSE" target="_blank" rel="noopener">📜 Licencja MIT</a>
+      <a href="https://github.com/nalatomojpies-maker/RockVoc/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener">🧩 Komponenty zewnętrzne</a>
+      <a href="https://github.com/nalatomojpies-maker/RockVoc#readme" target="_blank" rel="noopener">📘 Instrukcja (README)</a>
+      <a href="https://github.com/nalatomojpies-maker/RockVoc" target="_blank" rel="noopener">💻 Kod źródłowy</a>
+    </div>
+    <p class="note">Kod RockVoc © 2026 Bartek (SP5EOE), licencja MIT.</p>
   </div>
 </section>
 
@@ -380,13 +394,13 @@
     <h2>Najczęstsze pytania</h2>
     <p class="sub">Nie znalazłeś odpowiedzi? Zajrzyj na <a href="https://github.com/nalatomojpies-maker/RockVoc" target="_blank" rel="noopener">GitHub projektu</a>.</p>
     <div class="faq">
-      <details><summary>Czy RockVoc jest darmowy?</summary><p>Tak, do użytku osobistego i niekomercyjnego aplikacja jest bezpłatna.</p></details>
+      <details><summary>Czy RockVoc jest darmowy?</summary><p>Tak. RockVoc jest bezpłatny, a jego kod jest na <a href="https://github.com/nalatomojpies-maker/RockVoc/blob/main/LICENSE" target="_blank" rel="noopener">licencji MIT</a>.</p></details>
       <details><summary>Czy muszę coś instalować?</summary><p>Nie. RockVoc działa w przeglądarce internetowej – wystarczy otworzyć stronę.</p></details>
-      <details><summary>Na jakich urządzeniach działa?</summary><p>Na telefonach, tabletach i komputerach z nowoczesną przeglądarką (Chrome, Firefox, Safari, Edge).</p></details>
+      <details><summary>Na jakich urządzeniach działa?</summary><p>Na komputerach, tabletach i telefonach z przeglądarką Chrome, Edge lub Firefox. Zalecamy słuchawki – bez nich podkład nagra się razem z głosem.</p></details>
       <details><summary>Dlaczego przeglądarka pyta o mikrofon?</summary><p>Mikrofon jest potrzebny do nagrywania Twojego śpiewu. Możesz odmówić – wtedy nagrywanie nie będzie dostępne.</p></details>
-      <details><summary>Czym różni się wersja dla dzieci?</summary><p>Ma większe przyciski, prostszy język, weselsze kolory i ograniczone zbieranie danych. Zalecamy korzystanie pod opieką dorosłego.</p></details>
+      <details><summary>Czym różni się tryb dziecięcy?</summary><p>Po uruchomieniu RockVoc wybierasz tryb: Studio albo Tryb dziecięcy. Tryb dziecięcy ma duże przyciski, jeden czerwony przycisk Nagraj i zabawne głosy. Wyjście do studia wymaga przytrzymania przycisku przez 3 sekundy, żeby dziecko nie wyszło przypadkiem.</p></details>
       <details><summary>Jak zmienić motyw na jasny lub ciemny?</summary><p>Kliknij ikonę słońca lub księżyca w prawym górnym rogu. Twój wybór zostanie zapamiętany.</p></details>
-      <details><summary>Czy mogę używać RockVoc na imprezie lub w szkole?</summary><p>Tak, w celach prywatnych i edukacyjnych. Przy wydarzeniach publicznych i komercyjnych pamiętaj o prawach do wykonywanych utworów.</p></details>
+      <details><summary>Czy mogę używać RockVoc na imprezie lub w szkole?</summary><p>Tak. Sam program możesz używać bez ograniczeń. Pamiętaj tylko, że nagrania z cudzymi piosenkami są do użytku domowego – nie publikuj ich bez zgody autorów.</p></details>
     </div>
   </div>
 </section>
@@ -412,8 +426,9 @@
     <nav aria-label="Stopka">
       <a href="#features">Funkcje</a>
       <a href="#license">Licencja</a>
-      <a href="#license">Prywatność</a>
+      <a href="#privacy">Prywatność</a>
       <a href="#faq">FAQ</a>
+      <a href="https://nalatomojpies-maker.github.io/RockVoc/" target="_blank" rel="noopener">Aplikacja</a>
       <a href="https://github.com/nalatomojpies-maker/RockVoc" target="_blank" rel="noopener">GitHub</a>
       <a href="https://nalatomojpies-maker.github.io/sp5eoe/" target="_blank" rel="noopener">Inne projekty</a>
     </nav>
