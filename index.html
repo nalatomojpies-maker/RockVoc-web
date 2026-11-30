@@ -203,9 +203,10 @@
 <script>
   // Ustaw motyw przed narysowaniem strony (bez mignięcia): zapisany wybór albo ustawienie systemu
   (function () {
+    // Klucz inny niż w aplikacji RockVoc (ta sama domena = wspólna pamięć przeglądarki)
     var t = null;
-    try { t = localStorage.getItem('rockvoc-theme'); } catch (e) {}
-    if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    try { t = localStorage.getItem('rockvoc-web-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     document.body.dataset.theme = t;
   })();
 </script>
@@ -473,14 +474,16 @@
   // gdy różni się od systemowego – powrót do motywu systemu przywraca tryb automatyczny.
   const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
   const systemTheme = () => (mq && mq.matches ? 'light' : 'dark');
-  setTheme(store.get('rockvoc-theme') || systemTheme());
+  const THEME_KEY = 'rockvoc-web-theme'; // osobny klucz – aplikacja RockVoc używa 'rockvoc-theme'
+  const savedTheme = () => { const t = store.get(THEME_KEY); return t === 'light' || t === 'dark' ? t : null; };
+  setTheme(savedTheme() || systemTheme());
   themeBtn.addEventListener('click', () => {
     const t = body.dataset.theme === 'dark' ? 'light' : 'dark';
-    if (t === systemTheme()) store.del('rockvoc-theme'); else store.set('rockvoc-theme', t);
+    if (t === systemTheme()) store.del(THEME_KEY); else store.set(THEME_KEY, t);
     setTheme(t);
   });
   if (mq) {
-    const onSystemChange = () => { if (!store.get('rockvoc-theme')) setTheme(systemTheme()); };
+    const onSystemChange = () => { if (!savedTheme()) setTheme(systemTheme()); };
     if (mq.addEventListener) mq.addEventListener('change', onSystemChange); else if (mq.addListener) mq.addListener(onSystemChange);
   }
 
@@ -493,7 +496,7 @@
     btnKids.classList.toggle('active', kids);
     btnNormal.setAttribute('aria-pressed', String(!kids));
     btnKids.setAttribute('aria-pressed', String(kids));
-    store.set('rockvoc-version', kids ? 'kids' : 'normal');
+    store.set('rockvoc-web-mode', kids ? 'kids' : 'normal');
     if (metaTheme) metaTheme.setAttribute('content', getComputedStyle(body).getPropertyValue('--bg').trim() || '#0b0b10');
     revealAll();
     if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -508,7 +511,7 @@
   function revealAll() {
     document.querySelectorAll('.reveal:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in'));
   }
-  setVersion(store.get('rockvoc-version') === 'kids', false);
+  setVersion(store.get('rockvoc-web-mode') === 'kids', false);
 </script>
 </body>
 </html>
