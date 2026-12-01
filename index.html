@@ -174,6 +174,7 @@
 
   section, header.hero { scroll-margin-top: 76px; }
   .app-mini { display: none; text-decoration: none; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: .9rem; padding: 9px 14px; border-radius: 999px; }
+  pre.lic { white-space: pre-wrap; font-size: .8rem; color: var(--muted); margin-top: 12px; font-family: ui-monospace, Consolas, monospace; }
   .license-links { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 28px; }
   .license-links a { text-decoration: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: .92rem; font-weight: 600; color: var(--text); background: var(--card); }
   .license-links a:hover { border-color: var(--accent2); }
@@ -364,12 +365,11 @@
       <div class="card">
         <div class="ico">📜</div>
         <h3>Licencja aplikacji</h3>
-        <p>RockVoc jest darmowy, a jego kod jest udostępniony na <a href="https://github.com/nalatomojpies-maker/RockVoc-app/blob/main/LICENSE" target="_blank" rel="noopener">licencji MIT</a>.</p>
+        <p>RockVoc jest darmowy i działa na licencji MIT.</p>
         <ul>
           <li>Używanie za darmo – w domu, w szkole i komercyjnie</li>
-          <li>Zmienianie i rozpowszechnianie kodu</li>
-          <li>Warunek: zachowaj informację o autorze i treść licencji</li>
-          <li>Koder MP3 lamejs ma własną licencję LGPL-3.0 (<a href="https://github.com/nalatomojpies-maker/RockVoc-app/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener">szczegóły</a>)</li>
+          <li>Pełna treść licencji – poniżej</li>
+          <li>Koder MP3 lamejs ma własną licencję LGPL-3.0 (szczegóły poniżej)</li>
         </ul>
       </div>
       <div class="card">
@@ -394,11 +394,29 @@
         </ul>
       </div>
     </div>
-    <div class="license-links">
-      <a href="https://github.com/nalatomojpies-maker/RockVoc-app/blob/main/LICENSE" target="_blank" rel="noopener">📜 Licencja MIT</a>
-      <a href="https://github.com/nalatomojpies-maker/RockVoc-app/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener">🧩 Komponenty zewnętrzne</a>
-      <a href="https://github.com/nalatomojpies-maker/RockVoc-app#readme" target="_blank" rel="noopener">📘 Instrukcja (README)</a>
-      <a href="https://github.com/nalatomojpies-maker/RockVoc-app" target="_blank" rel="noopener">💻 Kod źródłowy</a>
+    <div class="faq" style="margin-top:28px">
+      <details><summary>📜 Pełna treść licencji MIT</summary><pre class="lic">MIT License
+
+Copyright (c) 2026 Bartek
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      <details><summary>🧩 Komponenty zewnętrzne</summary><p>Do eksportu MP3 RockVoc używa kodera <a href="https://github.com/zhuker/lamejs" target="_blank" rel="noopener">lamejs</a>, udostępnionego na licencji <a href="https://www.gnu.org/licenses/lgpl-3.0.html" target="_blank" rel="noopener">LGPL-3.0</a>. Licencja MIT dotyczy tylko kodu RockVoc – lamejs pozostaje na własnej licencji.</p></details>
     </div>
     <p class="note">Kod RockVoc © 2026 Bartek (SP5EOE), licencja MIT. Opis dotyczy wersji aplikacji z 1 grudnia 2026.</p>
   </div>
@@ -409,9 +427,9 @@
   <div class="wrap">
     <span class="eyebrow">FAQ</span>
     <h2>Najczęstsze pytania</h2>
-    <p class="sub">Nie znalazłeś odpowiedzi? Zajrzyj na <a href="https://github.com/nalatomojpies-maker/RockVoc-app" target="_blank" rel="noopener">GitHub projektu</a>.</p>
+    <p class="sub">Nie znalazłeś odpowiedzi? W aplikacji kliknij ikonę Pomocy (?) – znajdziesz tam instrukcję i skróty klawiszowe.</p>
     <div class="faq">
-      <details><summary>Czy RockVoc jest darmowy?</summary><p>Tak. RockVoc jest bezpłatny, a jego kod jest na <a href="https://github.com/nalatomojpies-maker/RockVoc-app/blob/main/LICENSE" target="_blank" rel="noopener">licencji MIT</a>.</p></details>
+      <details><summary>Czy RockVoc jest darmowy?</summary><p>Tak. RockVoc jest bezpłatny – także do użytku w szkole i komercyjnie (licencja MIT).</p></details>
       <details><summary>W jakich formatach zapiszę nagranie?</summary><p>MP3, WAV (16/24/32-bit), M4A lub WebM. Możesz zapisać cały miks, pojedynczą ścieżkę albo tylko zaznaczony fragment.</p></details>
       <details><summary>Czy muszę coś instalować?</summary><p>Nie. RockVoc działa w przeglądarce internetowej – wystarczy otworzyć stronę.</p></details>
       <details><summary>Na jakich urządzeniach działa?</summary><p>Na komputerach, tabletach i telefonach z przeglądarką Chrome, Edge lub Firefox. Zalecamy słuchawki – bez nich podkład nagra się razem z głosem.</p></details>
@@ -448,7 +466,6 @@
       <a href="#privacy">Prywatność</a>
       <a href="#faq">FAQ</a>
       <a href="https://nalatomojpies-maker.github.io/RockVoc-app/" target="_blank" rel="noopener">Aplikacja</a>
-      <a href="https://github.com/nalatomojpies-maker/RockVoc-app" target="_blank" rel="noopener">GitHub</a>
       <a href="https://nalatomojpies-maker.github.io/sp5eoe/" target="_blank" rel="noopener">Inne projekty</a>
     </nav>
   </div>

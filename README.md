@@ -6,7 +6,6 @@ Strona informacyjna aplikacji **RockVoc** – darmowego studia nagraniowego w pr
 |---|---|
 | 🌐 **Strona projektu** | https://nalatomojpies-maker.github.io/RockVoc-web/ |
 | 🎙️ **Aplikacja RockVoc** | https://nalatomojpies-maker.github.io/RockVoc-app/ |
-| 💻 **Kod aplikacji** | https://github.com/nalatomojpies-maker/RockVoc-app |
 | 📡 **Inne projekty autora (SP5EOE)** | https://nalatomojpies-maker.github.io/sp5eoe/ |
 
 ## Co jest na stronie
@@ -15,7 +14,7 @@ Strona informacyjna aplikacji **RockVoc** – darmowego studia nagraniowego w pr
   - 🎛️ **Studio** – opis trybu Studio: nagrywanie z metronomem i miernikiem poziomu, wiele ścieżek, efekty, edycja, import i eksport (MP3, WAV, M4A, WebM), 10 motywów, PL / EN;
   - 🧒 **Dla dzieci** – opis trybu dziecięcego: duże przyciski, 22 zabawne głosy, własny podkład lub śpiewanie bez podkładu, „Moje nagrania” oraz sekcja **Dla rodziców**.
 - **Jak to działa** – trzy kroki: śpiewaj od razu, nagraj swój występ, wybierz podkład ze swoich plików.
-- **Licencja i prywatność** – licencja MIT, prawa do muzyki, prywatność (nagrania nie opuszczają przeglądarki) oraz linki do `LICENSE`, `THIRD-PARTY-NOTICES.md` i README aplikacji.
+- **Licencja i prywatność** – licencja MIT, prawa do muzyki, prywatność (nagrania nie opuszczają przeglądarki) oraz pełna treść licencji i informacja o komponentach zewnętrznych (bez linków do kodu źródłowego aplikacji).
 - **FAQ** – najczęstsze pytania, w tym formaty zapisu i co zrobić przy błędzie 404.
 - Przyciski **„Otwórz RockVoc”** i **„Zaczynam śpiewać”** prowadzą do aplikacji.
 
@@ -64,4 +63,4 @@ Funkcje eksperymentalne aplikacji (odblokowywane hasłem) celowo nie są opisane
 
 ## Licencja
 
-Kod aplikacji RockVoc © 2026 Bartek (SP5EOE), licencja [MIT](https://github.com/nalatomojpies-maker/RockVoc-app/blob/main/LICENSE).
+Kod aplikacji RockVoc © 2026 Bartek (SP5EOE), licencja MIT.
