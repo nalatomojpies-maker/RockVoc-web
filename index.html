@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RockVoc – strona projektu</title>
-<meta name="description" content="RockVoc – proste studio wokalne w przeglądarce. Śpiewaj od razu, nagrywaj swój głos z mikrofonu i korzystaj z własnych podkładów. Wersja standardowa i dla dzieci.">
+<meta name="description" content="RockVoc – proste studio wokalne w przeglądarce. Śpiewaj od razu, nagrywaj swój głos z mikrofonu i korzystaj z własnych podkładów. Tryb Studio i tryb dziecięcy.">
 <meta name="author" content="SP5EOE">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b0b10">
@@ -57,7 +57,8 @@
   nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
   .logo { font-family: var(--head); font-weight: 800; font-size: 1.45rem; display: flex; align-items: center; gap: 8px; text-decoration: none; }
   .logo .dot { width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: grid; place-items: center; color: #fff; font-size: 1rem; }
-  .logo span { color: var(--accent); }
+  .logo .brand { color: var(--text); white-space: nowrap; }
+  .logo .brand em { font-style: normal; color: var(--accent); }
   .links { display: flex; gap: 22px; font-weight: 500; font-size: .95rem; }
   .links a { text-decoration: none; color: var(--muted); }
   .links a:hover { color: var(--text); }
@@ -213,7 +214,7 @@
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top"><span class="dot">🎤</span>Rock<span>Voc</span></a>
+    <a class="logo" href="#top"><span class="dot">🎤</span><span class="brand">Rock<em>Voc</em></span></a>
     <div class="links">
       <a href="#features">Funkcje</a>
       <a href="#how">Jak to działa</a>
@@ -224,7 +225,7 @@
     <div class="controls">
       <a class="app-mini" href="https://nalatomojpies-maker.github.io/RockVoc-app/" target="_blank" rel="noopener">Otwórz ↗</a>
       <div class="toggle" role="group" aria-label="Wybór wersji">
-        <button id="btn-normal" class="active" aria-pressed="true">🎸 <span class="lbl">Standard</span></button>
+        <button id="btn-normal" class="active" aria-pressed="true">🎛️ <span class="lbl">Studio</span></button>
         <button id="btn-kids" aria-pressed="false">🧒 <span class="lbl">Dla dzieci</span></button>
       </div>
       <button class="theme-btn" id="theme-btn" aria-label="Przełącz motyw jasny/ciemny" title="Motyw jasny / ciemny">🌙</button>
@@ -293,21 +294,21 @@
     <div class="grid normal-only reveal">
       <div class="card"><div class="ico">🎙️</div><h3>Profesjonalne nagrywanie</h3><p>Wybór mikrofonu, miernik poziomu z ostrzeżeniem o przesterze, odsłuch w słuchawkach, odliczanie 4-3-2-1, metronom i dogrywanie poprawek w środku nagrania.</p></div>
       <div class="card"><div class="ico">🎚️</div><h3>Wiele ścieżek</h3><p>Każda ścieżka ma głośność, panoramę, wyciszenie i solo. Nagrania przesuwasz w czasie myszą.</p></div>
-      <div class="card"><div class="ico">✨</div><h3>Efekty z gotowymi ustawieniami</h3><p>„Wokal naturalny”, „Radiowy”, „Sala koncertowa”, „Echo” i inne: korektor, kompresja, pogłos, echo, filtr dudnień.</p></div>
+      <div class="card"><div class="ico">✨</div><h3>Gotowe brzmienia i efekty</h3><p>Osiem gotowych brzmień, m.in. „Wokal naturalny”, „Wokal pop”, „Radiowy / lektor”, „Sala koncertowa” i „Echo”. Do tego filtr dudnień, korektor, kompresja, pogłos i echo – efekty słychać od razu i nie zmieniają oryginalnego nagrania.</p></div>
       <div class="card"><div class="ico">✂️</div><h3>Wygodna edycja</h3><p>Przycinanie, wyciszanie fragmentów, normalizacja, usuwanie szumu w przerwach, kopiuj / wklej oraz cofnij / ponów.</p></div>
       <div class="card"><div class="ico">📂</div><h3>Własne podkłady</h3><p>Import MP3, WAV, OGG, FLAC, M4A i WebM – także przez przeciągnięcie pliku na okno.</p></div>
       <div class="card"><div class="ico">💾</div><h3>Eksport i projekty</h3><p>Zapis do MP3, WAV (16/24/32-bit), M4A lub WebM – cały miks, jedna ścieżka albo fragment. Projekt zapiszesz w pliku .wokal.</p></div>
       <div class="card"><div class="ico">🎨</div><h3>10 motywów kolorystycznych</h3><p>Pięć ciemnych i pięć jasnych – od „Nocy” i „Rocka” po „Piasek” i „Miętę”.</p></div>
-      <div class="card"><div class="ico">🌍</div><h3>Polski i angielski</h3><p>Przełącznik PL / EN w górnym pasku oraz samouczek przy pierwszym uruchomieniu.</p></div>
+      <div class="card"><div class="ico">🌍</div><h3>Samouczek, skróty i dwa języki</h3><p>Krótka wycieczka po programie przy pierwszym uruchomieniu, skróty klawiszowe (R – nagrywanie, Spacja – odtwarzanie, Ctrl+S – zapis) i przełącznik PL / EN.</p></div>
       <div class="card"><div class="ico">🔒</div><h3>Wszystko w przeglądarce</h3><p>Bez instalacji i bez konta. Nagrania nigdy nie opuszczają Twojego komputera.</p></div>
     </div>
 
     <div class="grid kids-only reveal">
-      <div class="card"><div class="ico">🔴</div><h3>Jeden duży przycisk</h3><p>Kliknij czerwony przycisk Nagraj i śpiewaj! Odliczanie 3-2-1 pomoże Ci zacząć.</p></div>
-      <div class="card"><div class="ico">🤖</div><h3>22 zabawne głosy</h3><p>Robot, Wiewiórka, Dinozaur, Kosmita, Duch, Papuga, a nawet śpiewanie na wspak!</p></div>
-      <div class="card"><div class="ico">🎸</div><h3>Twój podkład</h3><p>Nagraj gitarę, pianino albo beatbox – albo wybierz piosenkę z pliku.</p></div>
+      <div class="card"><div class="ico">🔴</div><h3>Jeden duży przycisk</h3><p>Kliknij czerwony przycisk NAGRAJ i śpiewaj! Odliczanie 3-2-1 pomoże Ci zacząć – a jak nie chcesz czekać, możesz je wyłączyć.</p></div>
+      <div class="card"><div class="ico">🤖</div><h3>22 zabawne głosy</h3><p>Robot, Wiewiórka, Dinozaur, Kosmita, Duch, Żaba, Papuga, a nawet śpiewanie na wspak! Głos możesz zmienić także po nagraniu.</p></div>
+      <div class="card"><div class="ico">🎸</div><h3>Twój podkład</h3><p>Nagraj gitarę, pianino, klaskanie albo beatbox, wczytaj piosenkę z pliku – albo śpiewaj zupełnie bez podkładu.</p></div>
       <div class="card"><div class="ico">🎚️</div><h3>Duże suwaki</h3><p>Osobno ustawiasz, jak głośno gra muzyka, a jak głośno Twój głos.</p></div>
-      <div class="card"><div class="ico">💿</div><h3>Moje nagrania</h3><p>Słuchaj swoich piosenek i zapisuj je jako MP3.</p></div>
+      <div class="card"><div class="ico">💿</div><h3>Moje nagrania</h3><p>Słuchaj swoich piosenek, przewijaj je, pobieraj jako MP3 albo usuwaj.</p></div>
       <div class="card"><div class="ico">🌈</div><h3>Trzy style kolorów</h3><p>Kolorowy, różowy dla dziewczynek albo niebieski dla chłopców.</p></div>
     </div>
   </div>
@@ -347,7 +348,7 @@
     <p class="sub">Tryb dziecięcy został zaprojektowany z myślą o najmłodszych i ich opiekunach.</p>
     <div class="grid reveal">
       <div class="card"><div class="ico">🛡️</div><h3>Bez reklam</h3><p>W RockVoc nie ma reklam ani śledzenia.</p></div>
-      <div class="card"><div class="ico">👨‍👩‍👧</div><h3>Pod opieką dorosłego</h3><p>Zalecamy, by dzieci korzystały z aplikacji razem z rodzicem lub opiekunem.</p></div>
+      <div class="card"><div class="ico">👨‍👩‍👧</div><h3>Pod opieką dorosłego</h3><p>Wyjście z trybu dziecięcego wymaga przytrzymania przycisku przez 3 sekundy, żeby dziecko nie wyszło przypadkiem. Zalecamy zabawę razem z rodzicem lub opiekunem.</p></div>
       <div class="card"><div class="ico">🔐</div><h3>Nagrania zostają w domu</h3><p>Bez konta i bez danych osobowych. Nagrania nie opuszczają przeglądarki.</p></div>
     </div>
   </div>
@@ -399,7 +400,7 @@
       <a href="https://github.com/nalatomojpies-maker/RockVoc-app#readme" target="_blank" rel="noopener">📘 Instrukcja (README)</a>
       <a href="https://github.com/nalatomojpies-maker/RockVoc-app" target="_blank" rel="noopener">💻 Kod źródłowy</a>
     </div>
-    <p class="note">Kod RockVoc © 2026 Bartek (SP5EOE), licencja MIT.</p>
+    <p class="note">Kod RockVoc © 2026 Bartek (SP5EOE), licencja MIT. Opis dotyczy wersji aplikacji z 1 grudnia 2026.</p>
   </div>
 </section>
 
@@ -487,7 +488,7 @@
     if (mq.addEventListener) mq.addEventListener('change', onSystemChange); else if (mq.addListener) mq.addListener(onSystemChange);
   }
 
-  // Wersja standard / dzieci
+  // Wersja Studio / dzieci
   const btnNormal = document.getElementById('btn-normal');
   const btnKids = document.getElementById('btn-kids');
   function setVersion(kids, scroll) {

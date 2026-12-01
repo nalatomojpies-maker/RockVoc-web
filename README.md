@@ -12,8 +12,8 @@ Strona informacyjna aplikacji **RockVoc** – darmowego studia nagraniowego w pr
 ## Co jest na stronie
 
 - **Dwie wersje treści** przełączane w górnym pasku:
-  - 🎸 **Standard** – opis trybu Studio: nagrywanie z metronomem i miernikiem poziomu, wiele ścieżek, efekty, edycja, import i eksport (MP3, WAV, M4A, WebM), 10 motywów, PL / EN;
-  - 🧒 **Dla dzieci** – duże przyciski, 22 zabawne głosy, własny podkład, „Moje nagrania” oraz sekcja **Dla rodziców**.
+  - 🎛️ **Studio** – opis trybu Studio: nagrywanie z metronomem i miernikiem poziomu, wiele ścieżek, efekty, edycja, import i eksport (MP3, WAV, M4A, WebM), 10 motywów, PL / EN;
+  - 🧒 **Dla dzieci** – opis trybu dziecięcego: duże przyciski, 22 zabawne głosy, własny podkład lub śpiewanie bez podkładu, „Moje nagrania” oraz sekcja **Dla rodziców**.
 - **Jak to działa** – trzy kroki: śpiewaj od razu, nagraj swój występ, wybierz podkład ze swoich plików.
 - **Licencja i prywatność** – licencja MIT, prawa do muzyki, prywatność (nagrania nie opuszczają przeglądarki) oraz linki do `LICENSE`, `THIRD-PARTY-NOTICES.md` i README aplikacji.
 - **FAQ** – najczęstsze pytania, w tym formaty zapisu i co zrobić przy błędzie 404.
@@ -22,7 +22,7 @@ Strona informacyjna aplikacji **RockVoc** – darmowego studia nagraniowego w pr
 ## Wygląd
 
 - **Motyw jasny i ciemny** – domyślnie zgodny z ustawieniem systemu i przełączany na żywo, gdy system zmieni motyw. Ręczny wybór (☀️ / 🌙) zapamiętuje się tylko wtedy, gdy różni się od systemowego.
-- **Każda wersja ma własne kolory** w obu motywach (standardowa: czerwono-turkusowa, dziecięca: pomarańczowo-fioletowa).
+- **Każda wersja ma własne kolory** w obu motywach (Studio: czerwono-turkusowa, dziecięca: pomarańczowo-fioletowa).
 - **Układ responsywny** – telefon, tablet, komputer. Na telefonie w górnym pasku jest przycisk „Otwórz ↗”.
 - **Animacje** wyłączają się, gdy w systemie włączono ograniczenie ruchu.
 
@@ -39,7 +39,7 @@ Strona i aplikacja leżą w tej samej domenie (`nalatomojpies-maker.github.io`),
 | Klucz | Wartości | Do czego |
 |---|---|---|
 | `rockvoc-web-theme` | `light` / `dark` | ręcznie wybrany motyw strony |
-| `rockvoc-web-mode` | `normal` / `kids` | ostatnio wybrana wersja strony |
+| `rockvoc-web-mode` | `normal` (Studio) / `kids` | ostatnio wybrana wersja strony |
 
 Nie używaj kluczy aplikacji (`rockvoc-theme`, `rockvoc-mode`, `rockvoc-lang` itd.) – nadpisałoby to ustawienia RockVoc.
 
@@ -59,6 +59,8 @@ python3 -m http.server 8000
 ```
 
 i otwórz http://localhost:8000
+
+Funkcje eksperymentalne aplikacji (odblokowywane hasłem) celowo nie są opisane na stronie.
 
 ## Licencja
 
