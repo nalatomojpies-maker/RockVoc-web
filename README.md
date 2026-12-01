@@ -11,7 +11,7 @@ Strona informacyjna aplikacji **RockVoc** – darmowego studia nagraniowego w pr
 ## Co jest na stronie
 
 - **Dwie wersje treści** przełączane w górnym pasku:
-  - 🎛️ **Studio** – opis trybu Studio: nagrywanie z metronomem i miernikiem poziomu, wiele ścieżek, efekty, edycja, import i eksport (MP3, WAV, M4A, WebM), 10 motywów, PL / EN;
+  - 🎛️ **Studio** – opis trybu Studio (z zaleceniem używania na komputerze): nagrywanie z metronomem i miernikiem poziomu, wiele ścieżek, efekty, edycja, import i eksport (MP3, WAV, M4A, WebM), 10 motywów, PL / EN;
   - 🧒 **Dla dzieci** – opis trybu dziecięcego: duże przyciski, 22 zabawne głosy, własny podkład lub śpiewanie bez podkładu, „Moje nagrania” oraz sekcja **Dla rodziców**.
 - **Skrót na pulpicie i telefonie** – jak dodać RockVoc jako aplikację bez instalowania programu (Windows, Android, iPhone / iPad), praca bez internetu i pełny ekran.
 - **Jak to działa** – trzy kroki: śpiewaj od razu, nagraj swój występ, wybierz podkład ze swoich plików.

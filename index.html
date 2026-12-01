@@ -85,6 +85,8 @@
   .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px var(--glow); }
   .btn.ghost { background: transparent; color: var(--text); border: 1.5px solid var(--line); box-shadow: none; }
   .btn.ghost:hover { border-color: var(--accent2); }
+  .rec { margin-top: 22px; max-width: 560px; font-size: .95rem; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent2); border-radius: 12px; padding: 12px 16px; }
+  .rec b { color: var(--text); }
   .stats { display: flex; gap: 32px; margin-top: 40px; flex-wrap: wrap; }
   .stats div strong { display: block; font-family: var(--head); font-size: 1.6rem; }
   .stats div span { color: var(--muted); font-size: .9rem; }
@@ -183,6 +185,7 @@
   .reveal.in { opacity: 1; transform: none; }
 
   @media (max-width: 900px) {
+    .rec { margin-left: auto; margin-right: auto; text-align: left; }
     .hero .wrap { grid-template-columns: 1fr; text-align: center; }
     .lead { margin-left: auto; margin-right: auto; }
     .cta, .stats { justify-content: center; }
@@ -253,6 +256,7 @@
           <a class="btn" href="https://nalatomojpies-maker.github.io/RockVoc-app/" target="_blank" rel="noopener">🎤 Otwórz RockVoc</a>
           <a class="btn ghost" href="#features">Poznaj funkcje →</a>
         </div>
+        <p class="rec">💻 <b>Tryb Studio – zalecany na komputerze.</b> Edycja ścieżek, efekty i skróty klawiszowe najwygodniej działają na dużym ekranie, z myszą i słuchawkami.</p>
         <div class="stats">
           <div><strong>2 tryby</strong><span>Studio i dziecięcy</span></div>
           <div><strong>22 głosy</strong><span>dla dzieci</span></div>
@@ -286,7 +290,7 @@
     <div class="normal-only">
       <span class="eyebrow">Funkcje</span>
       <h2>Wszystko, czego potrzebujesz do śpiewania</h2>
-      <p class="sub">Tryb Studio daje Ci pełne narzędzia do nagrywania wokalu – prosto, nawet jeśli nagrywasz pierwszy raz.</p>
+      <p class="sub">Tryb Studio daje Ci pełne narzędzia do nagrywania wokalu – prosto, nawet jeśli nagrywasz pierwszy raz. Zalecamy korzystanie na komputerze.</p>
     </div>
     <div class="kids-only">
       <span class="eyebrow">Zabawa</span>
@@ -464,7 +468,7 @@ SOFTWARE.</pre></details>
       <details><summary>W jakich formatach zapiszę nagranie?</summary><p>MP3, WAV (16/24/32-bit), M4A lub WebM. Możesz zapisać cały miks, pojedynczą ścieżkę albo tylko zaznaczony fragment.</p></details>
       <details><summary>Czy muszę coś instalować?</summary><p>Nie. RockVoc działa w przeglądarce internetowej – wystarczy otworzyć stronę.</p></details>
       <details><summary>Czy mogę mieć RockVoc na pulpicie lub ekranie telefonu?</summary><p>Tak – bez instalowania programu. Na Windows (Chrome, Edge) i Androidzie użyj przycisku <b>Zainstaluj</b>, a na iPhonie i iPadzie w Safari wybierz <b>Udostępnij → Do ekranu początkowego</b>. Skrót otwiera RockVoc we własnym oknie i zawsze wczytuje najnowszą wersję. <a href="#install">Szczegóły</a></p></details>
-      <details><summary>Na jakich urządzeniach działa?</summary><p>Na komputerach, tabletach i telefonach z przeglądarką Chrome, Edge lub Firefox. Zalecamy słuchawki – bez nich podkład nagra się razem z głosem.</p></details>
+      <details><summary>Na jakich urządzeniach działa?</summary><p>Na komputerach, tabletach i telefonach z przeglądarką Chrome, Edge lub Firefox. Tryb Studio zalecamy na komputerze – z myszą i klawiaturą edycja jest najwygodniejsza. Tryb dziecięcy świetnie sprawdza się też na tablecie i telefonie. Zalecamy słuchawki – bez nich podkład nagra się razem z głosem.</p></details>
       <details><summary>Dlaczego przeglądarka pyta o mikrofon?</summary><p>Mikrofon jest potrzebny do nagrywania Twojego śpiewu. Możesz odmówić – wtedy nagrywanie nie będzie dostępne.</p></details>
       <details><summary>Czym różni się tryb dziecięcy?</summary><p>Po uruchomieniu RockVoc wybierasz tryb: Studio albo Tryb dziecięcy. Tryb dziecięcy ma duże przyciski, jeden czerwony przycisk Nagraj i zabawne głosy. Wyjście do studia wymaga przytrzymania przycisku przez 3 sekundy, żeby dziecko nie wyszło przypadkiem.</p></details>
       <details><summary>Jak zmienić motyw?</summary><p>Strona domyślnie dopasowuje kolory do ustawień Twojego systemu (jasny lub ciemny). Możesz to zmienić ikoną słońca lub księżyca w prawym górnym rogu. W aplikacji wybierasz jeden z 10 motywów – wybór zapamiętuje się w przeglądarce.</p></details>
